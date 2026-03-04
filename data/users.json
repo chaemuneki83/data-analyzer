@@ -1,0 +1,18 @@
+[
+  {
+    "username": "admin",
+    "password": "password123",
+    "role": "admin",
+    "name": "최고 관리자",
+    "contact": "-",
+    "expiry": "2099-12-31"
+  },
+  {
+    "username": "chae83",
+    "password": "1234",
+    "name": "채문기",
+    "contact": "01073000615",
+    "role": "user",
+    "expiry": "2026-04-05"
+  }
+]

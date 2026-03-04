@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - Discovery Data Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .login-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header .logo-icon {
+            margin: 0 auto 1rem auto;
+            width: 50px;
+            height: 50px;
+        }
+
+        .login-header .logo-text {
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        .error-message {
+            color: var(--accent-rose);
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 1rem;
+            min-height: 1.2rem;
+        }
+
+        .success-message {
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
+                </div>
+                <div class="logo-text">Discovery 회원가입</div>
+            </div>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="name">이름 (실명)</label>
+                    <input type="text" id="name" class="form-input" required placeholder="예: 홍길동">
+                </div>
+                <div class="form-group">
+                    <label for="contact">연락처 (- 제외)</label>
+                    <input type="text" id="contact" class="form-input" required placeholder="예: 01012345678">
+                </div>
+                <div class="form-group">
+                    <label for="username">사용할 아이디</label>
+                    <input type="text" id="username" class="form-input" required placeholder="예: user123">
+                </div>
+                <div class="form-group">
+                    <label for="password">비밀번호</label>
+                    <input type="password" id="password" class="form-input" required placeholder="비밀번호 설정">
+                </div>
+
+                <button type="submit" class="btn-submit">회원가입 신청</button>
+                <div id="errorMessage" class="error-message"></div>
+                <div id="successMessage" class="success-message">
+                    회원가입이 신청되었습니다!<br><br>
+                    관리자가 사용기간을 설정(승인)한 이후부터 로그인이 가능합니다.
+                    <div style="margin-top:1rem;">
+                        <a href="/login"
+                            style="color:var(--text-primary); font-weight:600; text-decoration:none; border-bottom:1px solid currentColor;">로그인
+                            페이지로 돌아가기</a>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:1.5rem; font-size:0.9rem;">
+                    <a href="/login" style="color:var(--accent-primary-light); text-decoration:none;">이미 계정이 있으신가요?
+                        로그인</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const contact = document.getElementById('contact').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+
+            errorMsg.textContent = '';
+
+            try {
+                const res = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, contact, username, password })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    // Hide form inputs and submit button
+                    const inputs = document.querySelectorAll('.form-group, .btn-submit, .error-message');
+                    inputs.forEach(el => el.style.display = 'none');
+                    // Show success block
+                    successMsg.style.display = 'block';
+                } else {
+                    errorMsg.textContent = data.message || '가입 실패';
+                }
+            } catch (err) {
+                errorMsg.textContent = '서버 오류가 발생했습니다.';
+            }
+        });
+    </script>
+</body>
+
+</html>
